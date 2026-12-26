@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Jujutsu Shenanigans 3D - Phase 4 Multiplayer</title>
+  <link rel="stylesheet" href="./src/ui/styles.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Impact Flash & Anime Impact Frame Overlay -->
+    <div id="impact-flash"></div>
+    <div id="speed-lines"></div>
+    <div id="impact-vignette"></div>
+    <div id="shiftlock-crosshair" class="hidden"></div>
+
+    <!-- Center Banner -->
+    <div id="center-banner"></div>
+
+    <!-- ==================== FREE FIRE STYLE 3D LOBBY ==================== -->
+    <div id="lobby-overlay">
+      <div class="ff-top-bar">
+        <div class="ff-profile-card">
+          <div class="ff-avatar-badge">LV.10</div>
+          <div class="ff-profile-info">
+            <div class="ff-player-name">SORCERER_01</div>
+            <div class="ff-rank-tag">GRADE 1 • JJS 3D</div>
+          </div>
+        </div>
+
+        <div class="ff-currencies">
+          <div class="ff-currency-pill">
+            <span class="coin-dot"></span>
+            <span id="lobby-coins">500</span> COINS
+          </div>
+          <button id="lobby-room-btn" class="ff-room-pill">ROOM: <span id="lobby-room-code">JJS482</span></button>
+          <button id="btn-open-join" class="ff-join-btn">JOIN VIA CODE</button>
+          <button id="lobby-gfx-btn" class="ff-mini-btn">GFX: HIGH</button>
+        </div>
+      </div>
+
+      <div class="ff-left-panel">
+        <div class="ff-section-label">CHARACTER</div>
+        <div class="ff-char-list">
+          <button class="ff-char-btn active" data-char="yuji">
+            <span class="char-title">YUJI ITADORI</span>
+            <span class="char-sub">VESSEL • BLACK FLASH</span>
+          </button>
+          <button class="ff-char-btn" data-char="sukuna">
+            <span class="char-title">RYOMEN SUKUNA</span>
+            <span class="char-sub">KING OF CURSES</span>
+          </button>
+          <button class="ff-char-btn" data-char="gono">
+            <span class="char-title">GONO</span>
+            <span class="char-sub">LIMITLESS • VOID</span>
+          </button>
+        </div>
+
+        <div class="ff-section-label" style="margin-top: 12px;">GAME MODE</div>
+        <div class="ff-mode-list">
+          <button class="ff-mode-btn active" data-mode="1v1">1v1 DUEL (JJS CITY)</button>
+          <button class="ff-mode-btn ffa-pub-btn" data-mode="public_ffa">FREE-FOR-ALL (PUBLIC)</button>
+          <button class="ff-mode-btn cave-btn" data-mode="cave">CURSED CAVE (5 GRADES)</button>
+        </div>
+      </div>
+
+      <div class="ff-mp-status" id="mp-status-badge">ONLINE: READY</div>
+      <div class="ff-drag-hint">◄ DRAG TO ROTATE AVATAR ►</div>
+
+      <div class="ff-bottom-right">
+        <div class="ff-selected-mode" id="lobby-mode-label">MAP: JJS CITY • 1v1 DUEL</div>
+        <button id="btn-battle" class="ff-battle-btn">
+          <span class="battle-main">BATTLE</span>
+          <span class="battle-sub">TAP TO START</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== JOIN VIA CODE MODAL ==================== -->
+    <div id="join-modal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-title">JOIN FRIEND VIA CODE</div>
+        <div class="modal-sub">Enter your friend's 6-letter Room Code (works for 1v1, FFA & Cursed Cave!)</div>
+        <input id="join-code-input" type="text" maxlength="6" placeholder="E.G. JJS482" autocomplete="off" />
+        <div class="modal-actions">
+          <button id="btn-cancel-join" class="modal-btn cancel">CANCEL</button>
+          <button id="btn-confirm-join" class="modal-btn confirm">JOIN ROOM</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== IN-MATCH JJS HUD ==================== -->
+    <div id="battle-hud" class="hidden">
+      <div id="top-hud">
+        <div class="fighter-hud left">
+          <div class="fighter-name"><span id="player-name-text">YUJI ITADORI</span> <span id="player-hp-text">100</span></div>
+          <div class="bar-track hp-track"><div id="player-hp-fill" class="bar-fill hp-fill"></div></div>
+          <div class="bar-track ult-track"><div id="player-ult-fill" class="bar-fill ult-fill"></div></div>
+          <div class="stun-pill" id="player-stun-pill">STUNNED! TAP DASH TO EVADE</div>
+        </div>
+
+        <div class="top-center">
+          <div class="combo-badge" id="combo-counter">0 HITS</div>
+          <div class="phase-tag" id="hud-mode-tag">JJS CITY • 1v1 DUEL</div>
+          <div class="zone-pill hidden" id="cave-zone-pill">AREA 1 • GRADE 4 CAVERN</div>
+        </div>
+
+        <div class="fighter-hud right">
+          <div class="fighter-name"><span id="enemy-hp-text">120</span> <span id="enemy-name-text">SUKUNA (AI)</span></div>
+          <div class="bar-track hp-track"><div id="enemy-hp-fill" class="bar-fill enemy-hp-fill"></div></div>
+          <div class="top-actions">
+            <button id="hud-room-btn" class="mini-btn room-hud">CODE: <span id="hud-room-code">JJS482</span></button>
+            <div class="hud-coin-badge"><span class="coin-dot"></span><span id="hud-coins">500</span></div>
+            <button id="btn-gfx" class="mini-btn">GFX: HIGH</button>
+            <button id="btn-lobby" class="mini-btn">LOBBY</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Black Flash Timing Indicator -->
+      <div id="bf-timing-bar">
+        <div class="bf-label">TAP [3] FOR BLACK FLASH!</div>
+        <div class="bf-track"><div id="bf-cursor"></div></div>
+      </div>
+
+      <!-- Authentic JJS Bottom-Center Ability Hotbar -->
+      <div id="hotbar">
+        <button class="skill-slot" data-skill="1" id="slot-1">
+          <span class="slot-key">1</span>
+          <span class="slot-name" id="name-1">Cursed Strikes</span>
+          <div class="cd-overlay" id="cd-1"></div>
+        </button>
+        <button class="skill-slot" data-skill="2" id="slot-2">
+          <span class="slot-key">2</span>
+          <span class="slot-name" id="name-2">Crushing Blow</span>
+          <div class="cd-overlay" id="cd-2"></div>
+        </button>
+        <button class="skill-slot" data-skill="3" id="slot-3">
+          <span class="slot-key">3</span>
+          <span class="slot-name" id="name-3">Divergent Fist</span>
+          <div class="cd-overlay" id="cd-3"></div>
+        </button>
+        <button class="skill-slot" data-skill="4" id="slot-4">
+          <span class="slot-key">4</span>
+          <span class="slot-name" id="name-4">Manji Kick</span>
+          <div class="cd-overlay" id="cd-4"></div>
+        </button>
+        <button class="skill-slot ult-slot" data-skill="ult" id="slot-ult">
+          <span class="slot-key">G</span>
+          <span class="slot-name">AWAKEN</span>
+          <div class="cd-overlay" id="cd-ult"></div>
+        </button>
+      </div>
+
+      <!-- Mobile Touch Controls -->
+      <div id="joystick-zone">
+        <div id="joystick-base">
+          <div id="joystick-stick"></div>
+        </div>
+      </div>
+
+      <div id="action-pad">
+        <button id="btn-dash" class="touch-btn btn-dash">DASH</button>
+      <button id="btn-jump" class="touch-btn btn-jump">JMP</button>
+      <button id="btn-shiftlock" class="touch-btn btn-lock">LOCK</button>
+        <button id="btn-block" class="touch-btn btn-block">BLK</button>
+        <button id="btn-m1" class="touch-btn btn-m1">M1</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

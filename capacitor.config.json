@@ -1,0 +1,8 @@
+{
+  "appId": "com.jjs.shibuya3d",
+  "appName": "Jujutsu Shenanigans 3D",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#070912"
+  }
+}

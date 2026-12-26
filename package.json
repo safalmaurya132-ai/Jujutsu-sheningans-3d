@@ -1,0 +1,21 @@
+{
+  "name": "jujutsu-shenanigans-3d",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.169.0",
+    "@capacitor/core": "^6.1.2",
+    "peerjs": "^1.5.4"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  }
+}
